@@ -1,0 +1,10 @@
+{
+  "name": "Example Portfolio",
+  "type": "portfolio",
+  "repository": "example-owner/example-site",
+  "branch": "main",
+  "domain": "example.org",
+  "registrar": "Example Registrar",
+  "dns": "Example DNS",
+  "hosting": "Example Hosting"
+}
