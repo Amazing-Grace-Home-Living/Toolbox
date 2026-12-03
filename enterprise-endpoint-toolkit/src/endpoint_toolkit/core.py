@@ -72,4 +72,6 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, int]:
         "low": sum(x["risk"] == "low" for x in rows),
         "noncompliant": sum(x["compliance"] == "noncompliant" for x in rows),
         "stale": sum(x["freshness"] == "stale" for x in rows),
+        "unknown_compliance": sum(x["compliance"] == "unknown" for x in rows),
+        "unknown_freshness": sum(x["freshness"] == "unknown" for x in rows),
     }
