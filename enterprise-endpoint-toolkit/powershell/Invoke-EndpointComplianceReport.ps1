@@ -55,6 +55,8 @@ $summary = [ordered]@{
     low          = @($rows | Where-Object Risk -EQ 'low').Count
     noncompliant = @($rows | Where-Object Compliance -EQ 'noncompliant').Count
     stale        = @($rows | Where-Object Freshness -EQ 'stale').Count
+    unknown_compliance = @($rows | Where-Object Compliance -EQ 'unknown').Count
+    unknown_freshness = @($rows | Where-Object Freshness -EQ 'unknown').Count
 }
 New-Item -ItemType Directory -Path $OutDirectory -Force | Out-Null
 $jsonPath = Join-Path $OutDirectory 'report.json'
@@ -85,6 +87,6 @@ if ($safeRows.Count -eq 0) {
 } else {
     $safeRows | Export-Csv -LiteralPath $csvPath -Encoding utf8
 }
-Write-Output "Audited $($summary.total) devices; high=$($summary.high), stale=$($summary.stale), unknown=$($summary.unknown)"
+Write-Output "Audited $($summary.total) devices; high=$($summary.high), stale=$($summary.stale), unknown risk=$($summary.unknown), unknown compliance=$($summary.unknown_compliance), unknown freshness=$($summary.unknown_freshness)"
 Write-Output "JSON: $jsonPath"
 Write-Output "CSV:  $csvPath"

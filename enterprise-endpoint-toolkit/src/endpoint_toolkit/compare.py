@@ -69,6 +69,8 @@ def compare_inventories(
                 "current_risk": new["risk"] if new else None,
                 "previous_compliance": old["compliance"] if old else None,
                 "current_compliance": new["compliance"] if new else None,
+                "previous_freshness": old["freshness"] if old else None,
+                "current_freshness": new["freshness"] if new else None,
             }
         )
     counts = {status: sum(row["change"] == status for row in entries) for status in
