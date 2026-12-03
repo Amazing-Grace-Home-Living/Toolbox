@@ -6,6 +6,12 @@ NOW = datetime(2026, 11, 21, tzinfo=timezone.utc)
 
 
 class CompareTests(unittest.TestCase):
+    def test_new_unknown_compliance_is_regression_even_when_stale(self):
+        before = [{"id": "a", "complianceState": "compliant", "lastSyncDateTime": "2026-01-01T00:00:00Z"}]
+        after = [{"id": "a", "lastSyncDateTime": "2026-01-01T00:00:00Z"}]
+        result = compare_inventories(before, after, now=NOW)
+        self.assertEqual(result["counts"]["regressed"], 1)
+
     def test_detects_regression_addition_and_missing_device(self):
         before = [
             {"id": "win-1", "deviceName": "WIN-1", "complianceState": "compliant",
@@ -55,15 +61,15 @@ class CompareTests(unittest.TestCase):
     def test_missing_current_data_does_not_prove_improvement(self):
         before = [{"id": "a", "complianceState": "noncompliant",
                    "lastSyncDateTime": "2026-11-20T00:00:00Z"}]
-        for after in (
-            [{"id": "a", "lastSyncDateTime": "2026-11-20T00:00:00Z"}],
-            [{"id": "a", "complianceState": "compliant"}],
-            [{"id": "a", "lastSyncDateTime": "2026-01-01T00:00:00Z"}],
+        for after, expected in (
+            ([{"id": "a", "lastSyncDateTime": "2026-11-20T00:00:00Z"}], "changed"),
+            ([{"id": "a", "complianceState": "compliant"}], "regressed"),
+            ([{"id": "a", "lastSyncDateTime": "2026-01-01T00:00:00Z"}], "regressed"),
         ):
             with self.subTest(after=after):
                 result = compare_inventories(before, after, now=NOW)
                 self.assertEqual(result["counts"]["improved"], 0)
-                self.assertEqual(result["counts"]["changed"], 1)
+                self.assertEqual(result["counts"][expected], 1)
 
 
 if __name__ == "__main__":

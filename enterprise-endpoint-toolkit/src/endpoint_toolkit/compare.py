@@ -49,7 +49,11 @@ def compare_inventories(
             new["risk"], new["compliance"], new["freshness"], new["platform"]
         ):
             change = "unchanged"
-        elif _SEVERITY[new["risk"]] > _SEVERITY[old["risk"]]:
+        elif (old["compliance"] == "compliant" and new["compliance"] != "compliant") or (
+            old["freshness"] == "recent" and new["freshness"] != "recent"
+        ) or (old["compliance"] != "noncompliant" and new["compliance"] == "noncompliant") or (
+            old["freshness"] != "stale" and new["freshness"] == "stale"
+        ) or _SEVERITY[new["risk"]] > _SEVERITY[old["risk"]]:
             change = "regressed"
         elif _SEVERITY[new["risk"]] < _SEVERITY[old["risk"]]:
             # Missing data is not evidence that an earlier problem was resolved.
