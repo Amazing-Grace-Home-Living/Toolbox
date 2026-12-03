@@ -67,6 +67,10 @@ Review [architecture, security boundaries and limitations](enterprise-endpoint-t
 
 **Privacy:** Never commit access tokens, names/IDs from production device inventories, or generated reports to this public repository. Reports are generated locally by default.
 
+## Project handoff tools
+
+[Offline Project Profiles](project-profiles/README.md) validates and compares repository, branch, domain and hosting metadata before a handoff. Start with the fictional example. No services, accounts, API tokens or deployment changes are involved.
+
 ## Additional learning samples
 
 The `arcade/` and other `toolbox/` language files remain as standalone educational examples in Go, Ruby, Java, C#, JavaScript and TypeScript. They are **not** the main portfolio feature. The Python and PowerShell `toolbox` entry points now run the real endpoint auditing tools rather than reversing `hello world`.
