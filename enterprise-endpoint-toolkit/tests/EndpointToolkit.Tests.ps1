@@ -48,6 +48,17 @@ Describe 'Get-EndpointComplianceAudit' {
 }
 
 Describe 'Offline compliance reports' {
+    It 'counts unknown dimensions even when another field sets risk' {
+        $input = Join-Path $TestDrive 'unknown-dimensions.json'
+        '[{"id":"1","lastSyncDateTime":"2026-01-01T00:00:00Z"},{"id":"2","complianceState":"noncompliant"}]' | Set-Content $input
+        $out = Join-Path $TestDrive 'unknown-dimensions'
+        & "$PSScriptRoot/../powershell/Invoke-EndpointComplianceReport.ps1" -InputPath $input -OutDirectory $out -Now ([datetimeoffset]'2026-11-21T12:00:00Z')
+        $summary = (Get-Content (Join-Path $out 'report.json') -Raw | ConvertFrom-Json).summary
+        $summary.unknown_compliance | Should -Be 1
+        $summary.unknown_freshness | Should -Be 1
+        $summary.unknown | Should -Be 0
+    }
+
     It 'writes local, usable JSON and CSV with summary totals' {
         $output = Join-Path $TestDrive 'report'
         $input = Join-Path $PSScriptRoot '../examples/devices.json'

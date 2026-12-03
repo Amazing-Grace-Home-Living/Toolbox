@@ -6,6 +6,14 @@ NOW = datetime(2026, 11, 21, tzinfo=timezone.utc)
 
 
 class CompareTests(unittest.TestCase):
+    def test_explains_freshness_regression_even_when_risk_remains_high(self):
+        before = [{"id": "a", "complianceState": "noncompliant", "lastSyncDateTime": "2026-11-20T00:00:00Z"}]
+        after = [{"id": "a", "complianceState": "noncompliant"}]
+        change = compare_inventories(before, after, now=NOW)["changes"][0]
+        self.assertEqual(change["change"], "regressed")
+        self.assertEqual((change["previous_freshness"], change["current_freshness"]), ("recent", "unknown"))
+        self.assertEqual((change["previous_risk"], change["current_risk"]), ("high", "high"))
+
     def test_new_unknown_compliance_is_regression_even_when_stale(self):
         before = [{"id": "a", "complianceState": "compliant", "lastSyncDateTime": "2026-01-01T00:00:00Z"}]
         after = [{"id": "a", "lastSyncDateTime": "2026-01-01T00:00:00Z"}]
